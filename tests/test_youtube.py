@@ -269,6 +269,21 @@ class TestFetchTranscriptGetYouTubeTranscript:
         assert result is None
 
 
+
+    @patch("nexus_engine.channels.youtube.urllib.request.urlopen")
+    def test_getyoutubetranscript_http_500(self, mock_urlopen):
+        import urllib.error
+
+        from nexus_engine.channels.youtube import fetch_transcript_getyoutubetranscript
+
+        mock_urlopen.side_effect = urllib.error.HTTPError(
+            "http://example.com", 500, "Internal Server Error", {}, None
+        )
+
+        result = fetch_transcript_getyoutubetranscript("test_id", "en", "test_api_key")
+        assert result is None
+
+
 class TestGetTranscriptWithBackend:
     """Tests for get_transcript function with backend parameter."""
 
