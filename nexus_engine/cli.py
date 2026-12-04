@@ -188,7 +188,11 @@ def youtube_search(query: str, limit: int) -> None:
     table.add_column("ID", style="dim", max_width=15)
     for video in results:
         duration = video.get("duration")
-        dur_str = f"{duration//60}:{duration%60:02d}" if duration else "N/A"
+        if isinstance(duration, (int, float)) and duration > 0:
+            total = int(duration)
+            dur_str = f"{total // 60}:{total % 60:02d}"
+        else:
+            dur_str = "N/A"
         views = video.get("view_count")
         views_str = f"{views:,}" if views else "N/A"
         table.add_row(
